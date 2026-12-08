@@ -36,6 +36,23 @@ jobs:
         run: |
           unzip -q RG-Turbo_Cleaner_Projeto.zip
           test -f AndroidTurboCleaner/app/build.gradle.kts
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("AndroidTurboCleaner/app/build.gradle.kts")
+          s = p.read_text()
+          marker = "    buildFeatures { compose = true }"
+          replacement = """    compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
+              kotlinOptions { jvmTarget = "17" }
+              buildFeatures { compose = true }"""
+          if marker in s:
+              s = s.replace(marker, replacement)
+          elif 'jvmTarget = "17"' not in s:
+              raise SystemExit("Could not locate Compose buildFeatures marker")
+          p.write_text(s)
+          PY
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
