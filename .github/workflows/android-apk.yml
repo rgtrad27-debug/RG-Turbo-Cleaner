@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - "RG-Turbo_Cleaner_Projeto.zip"
+      - "RG-Turbo_Cleaner_Projeto_Atualizado.zip"
       - ".github/workflows/android-apk.yml"
 
 permissions:
@@ -34,7 +34,7 @@ jobs:
 
       - name: Extract Android project
         run: |
-          unzip -q RG-Turbo_Cleaner_Projeto.zip
+          unzip -q RG-Turbo_Cleaner_Projeto_Atualizado.zip
           test -f AndroidTurboCleaner/app/build.gradle.kts
           python3 - <<'PY'
           from pathlib import Path
